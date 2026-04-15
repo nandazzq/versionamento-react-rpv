@@ -44,15 +44,17 @@ const exercises = [
 // p-8 flex rounded-md border border-zinc-300
 
 export default function Home() {
-
   return (
-    <>
-      {exercises.map(exercicio => {
-
-        return(
-          <Link href={'exercicio-1'}><p>{exercicio.title}</p></Link>
-        )
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+      {exercises.map((exercicio) => {
+        return (
+          <div className="border border-gray-300 p-6 rounded-lg bg-gray-100 h-[150px] w-100 flex flex-col items-center justify-center">
+            <Link className="text-gray-800" href={`exercicio-${exercicio.id}`}>
+              <p>{exercicio.title}</p>
+            </Link>
+          </div>
+        );
       })}
-    </>
+    </div>
   );
 }
